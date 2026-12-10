@@ -1,25 +1,21 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
-const entry = `Dear future me,
+const letter = `Dear future me,
 
-Remember the gas-station receipt where I copied my seed phrase because my notebook was at home? I drove back at midnight, heart hammering, and found it folded under a cold coffee cup, my handwriting already fading. Nothing was stolen. That luck cost me a week of dread.
+Remember driving back at midnight for the gas-station receipt where I'd copied my 12 seed words, because my notebook was at home? It lay folded under a cold coffee cup, the ink already fading. Nothing was stolen, but that luck charged me a week of dread.
 
-Keep the boring ritual: paper, pen, drawer, done. Excitement belongs in the trade, never in custody.
+Now: paper, pen, drawer, done — before any trade. Keep excitement in the market, never in custody.
 
 — me, still relieved`;
 
-const localTarget = join(process.cwd(), "out", "entry.txt");
-let target = "/output/entry.txt";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 try {
-  mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, entry, "utf8");
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, "entry.txt"), letter, { encoding: "utf8", mode: 0o644 });
 } catch {
-  target = localTarget;
+  const fallbackDir = join(process.cwd(), "out");
+  mkdirSync(fallbackDir, { recursive: true });
+  writeFileSync(join(fallbackDir, "entry.txt"), letter, { encoding: "utf8", mode: 0o644 });
 }
-
-mkdirSync(dirname(localTarget), { recursive: true });
-writeFileSync(localTarget, entry, "utf8");
-
-console.log(`Wrote ${entry.length} characters to ${target} and ${localTarget}`);
