@@ -3,11 +3,11 @@ import { join } from "node:path";
 
 const letter = `Dear future me,
 
-Remember driving back at midnight for the gas-station receipt where I'd copied my 12 seed words, because my notebook was at home? It lay folded under a cold coffee cup, the ink already fading. Nothing was stolen, but that luck charged me a week of dread.
+Years from now, remember the midnight drive back to the gas station for a receipt. I had written my 12 seed words on it because my notebook was at home. It lay folded under a cold coffee cup, the ink already fading. Nothing was stolen, but that luck still cost me a week of dread.
 
-Now: paper, pen, drawer, done — before any trade. Keep excitement in the market, never in custody.
+So keep custody boring: seed words on paper, locked in the drawer, before any trade. Let the market be exciting. Never let safekeeping be.
 
-— me, still relieved`;
+— me, the one who drove back`;
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
